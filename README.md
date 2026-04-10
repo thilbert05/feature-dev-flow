@@ -60,7 +60,7 @@ Once this repository is published to GitHub and you have Claude Code installed:
 
 ```bash
 # Inside your project, add this repo as a marketplace:
-/plugin marketplace add tomashilbert/feature-dev-flow
+/plugin marketplace add thilbert05/feature-dev-flow
 
 # Then install the plugin:
 /plugin install feature-dev-flow@feature-dev-flow-marketplace
@@ -78,13 +78,13 @@ mkdir -p .claude/skills/feature-dev-flow
 mkdir -p .claude/hooks
 
 # Copy the skill:
-curl -fsSL https://raw.githubusercontent.com/tomashilbert/feature-dev-flow/main/plugins/feature-dev-flow/skills/feature-dev-flow/SKILL.md \
+curl -fsSL https://raw.githubusercontent.com/thilbert05/feature-dev-flow/main/plugins/feature-dev-flow/skills/feature-dev-flow/SKILL.md \
   -o .claude/skills/feature-dev-flow/SKILL.md
 
 # Copy the hooks:
-curl -fsSL https://raw.githubusercontent.com/tomashilbert/feature-dev-flow/main/plugins/feature-dev-flow/hooks/feature-dev-flow-trigger.py \
+curl -fsSL https://raw.githubusercontent.com/thilbert05/feature-dev-flow/main/plugins/feature-dev-flow/hooks/feature-dev-flow-trigger.py \
   -o .claude/hooks/feature-dev-flow-trigger.py
-curl -fsSL https://raw.githubusercontent.com/tomashilbert/feature-dev-flow/main/plugins/feature-dev-flow/hooks/sensitive-file-blocker.sh \
+curl -fsSL https://raw.githubusercontent.com/thilbert05/feature-dev-flow/main/plugins/feature-dev-flow/hooks/sensitive-file-blocker.sh \
   -o .claude/hooks/sensitive-file-blocker.sh
 ```
 

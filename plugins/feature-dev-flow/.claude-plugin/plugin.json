@@ -4,7 +4,7 @@
   "description": "Stack-agnostic quality-gate orchestrator for feature development. Auto-invokes a disciplined flow (brainstorm → plan → reality-check → TDD → execute → verify → review → commit) whenever the user initiates a feature, with aggressive token-hygiene rules and cross-session memory.",
   "author": {
     "name": "Tomas Hilbert",
-    "url": "https://github.com/tomashilbert"
+    "url": "https://github.com/thilbert05"
   },
   "license": "MIT",
   "keywords": [
@@ -17,5 +17,5 @@
     "discipline",
     "agnostic"
   ],
-  "homepage": "https://github.com/tomashilbert/feature-dev-flow"
+  "homepage": "https://github.com/thilbert05/feature-dev-flow"
 }
