@@ -1,0 +1,15 @@
+{
+  "name": "feature-dev-flow-marketplace",
+  "owner": {
+    "name": "Tomas Hilbert",
+    "url": "https://github.com/tomashilbert"
+  },
+  "plugins": [
+    {
+      "name": "feature-dev-flow",
+      "source": "./plugins/feature-dev-flow",
+      "description": "Stack-agnostic quality-gate orchestrator with auto-trigger hook, reality-check protocol, token-hygiene rules, and cross-session memory. Works on top of superpowers skills.",
+      "version": "0.1.0"
+    }
+  ]
+}
