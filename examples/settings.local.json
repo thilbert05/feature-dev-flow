@@ -1,13 +1,14 @@
 {
-  "$comment": "Example .claude/settings.local.json for registering feature-dev-flow hooks manually (without installing as a plugin). Copy the hooks block into your own .claude/settings.local.json — merge with any existing hooks, do not replace.",
+  "$comment": "Example .claude/settings.local.json for registering feature-dev-flow hooks MANUALLY (Option B only). If you installed the plugin via /plugin install, the hooks are already registered automatically — you do not need this file. Copy the hooks block into your own .claude/settings.local.json and merge with any existing hooks (do not replace).",
 
   "hooks": {
     "UserPromptSubmit": [
       {
+        "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "python .claude/hooks/feature-dev-flow-trigger.py",
+            "command": "node .claude/hooks/feature-dev-flow-trigger.mjs",
             "timeout": 10
           }
         ]
@@ -20,7 +21,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/sensitive-file-blocker.sh"
+            "command": "node .claude/hooks/sensitive-file-blocker.mjs",
+            "timeout": 5
           }
         ]
       }

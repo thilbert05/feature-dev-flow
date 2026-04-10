@@ -56,21 +56,26 @@ The skill does not assume a language, framework, or domain. It references your p
 
 ### Option A — as a Claude Code plugin (recommended)
 
-Once this repository is published to GitHub and you have Claude Code installed:
+One command installs the skill **and** auto-registers both hooks. From inside any project with Claude Code:
 
 ```bash
-# Inside your project, add this repo as a marketplace:
+# Add the marketplace (only needs to happen once per machine):
 /plugin marketplace add thilbert05/feature-dev-flow
 
-# Then install the plugin:
+# Install the plugin:
 /plugin install feature-dev-flow@feature-dev-flow-marketplace
 ```
 
-The skill becomes available immediately. To enable the auto-trigger hook, see the *Hook registration* section below.
+That's it. After `/plugin install` completes:
+- The `feature-dev-flow` skill is loaded and invocable.
+- The `UserPromptSubmit` auto-trigger hook is registered — next time you say "let's build…" or "implementar un…", Claude Code will automatically read the skill before doing anything else.
+- The `PreToolUse` sensitive-file-blocker is registered and will block accidental edits to `.env`, lock files, SSH keys, and credential manifests.
+
+To verify: run `/plugin list` and look for `feature-dev-flow@feature-dev-flow-marketplace` in the output. To uninstall: `/plugin uninstall feature-dev-flow@feature-dev-flow-marketplace`.
 
 ### Option B — manual copy (starter template)
 
-If you prefer to understand and adapt the files before committing to them:
+If you prefer to understand and adapt the files before committing to them, or you want to use the Python/Bash versions instead of Node:
 
 ```bash
 # From your project root:
@@ -81,28 +86,35 @@ mkdir -p .claude/hooks
 curl -fsSL https://raw.githubusercontent.com/thilbert05/feature-dev-flow/main/plugins/feature-dev-flow/skills/feature-dev-flow/SKILL.md \
   -o .claude/skills/feature-dev-flow/SKILL.md
 
-# Copy the hooks:
-curl -fsSL https://raw.githubusercontent.com/thilbert05/feature-dev-flow/main/plugins/feature-dev-flow/hooks/feature-dev-flow-trigger.py \
-  -o .claude/hooks/feature-dev-flow-trigger.py
-curl -fsSL https://raw.githubusercontent.com/thilbert05/feature-dev-flow/main/plugins/feature-dev-flow/hooks/sensitive-file-blocker.sh \
-  -o .claude/hooks/sensitive-file-blocker.sh
+# Copy the Node hooks (recommended — zero deps, guaranteed to run under Claude Code):
+curl -fsSL https://raw.githubusercontent.com/thilbert05/feature-dev-flow/main/plugins/feature-dev-flow/hooks/feature-dev-flow-trigger.mjs \
+  -o .claude/hooks/feature-dev-flow-trigger.mjs
+curl -fsSL https://raw.githubusercontent.com/thilbert05/feature-dev-flow/main/plugins/feature-dev-flow/hooks/sensitive-file-blocker.mjs \
+  -o .claude/hooks/sensitive-file-blocker.mjs
+
+# Or, if you prefer Python + Bash:
+#   curl -fsSL .../feature-dev-flow-trigger.py -o .claude/hooks/feature-dev-flow-trigger.py
+#   curl -fsSL .../sensitive-file-blocker.sh   -o .claude/hooks/sensitive-file-blocker.sh
 ```
 
 Then register the hooks in `.claude/settings.local.json` (see `examples/settings.local.json` in this repo). Important: **merge with any existing hooks, do not replace**.
 
-## Hook registration
+## Manual hook registration (Option B only)
 
-The hook config goes in `.claude/settings.local.json` (personal, gitignored) or `.claude/settings.json` (team-shared, committed). Here is the minimal block:
+If you installed via the plugin path (Option A), the hooks are registered automatically — you can skip this section.
+
+If you copied files manually, add this to `.claude/settings.local.json` (personal, gitignored) or `.claude/settings.json` (team-shared, committed):
 
 ```json
 {
   "hooks": {
     "UserPromptSubmit": [
       {
+        "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "python .claude/hooks/feature-dev-flow-trigger.py",
+            "command": "node .claude/hooks/feature-dev-flow-trigger.mjs",
             "timeout": 10
           }
         ]
@@ -114,7 +126,8 @@ The hook config goes in `.claude/settings.local.json` (personal, gitignored) or 
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/sensitive-file-blocker.sh"
+            "command": "node .claude/hooks/sensitive-file-blocker.mjs",
+            "timeout": 5
           }
         ]
       }
@@ -127,11 +140,12 @@ After editing, open `/hooks` in Claude Code once to refresh the watcher (or rest
 
 ## Requirements
 
-- **Claude Code** with access to the Skill tool and hook system
-- **Python 3.8+** on your `PATH` (for the auto-trigger hook — no third-party dependencies)
-- **Bash** (for the sensitive-file-blocker hook — included on macOS, Linux, WSL, and Git Bash on Windows)
+- **Claude Code** with access to the Skill tool and hook system (plugins require a Claude Code build that supports plugin marketplaces and `hooks/hooks.json`).
+- **Node.js 18+** — already required by Claude Code itself, so you have this. The bundled hooks use Node with zero dependencies.
 - **superpowers plugin** installed — this skill orchestrates `superpowers:brainstorming`, `superpowers:test-driven-development`, `superpowers:verification-before-completion`, etc. Without superpowers, the skill still provides value (Reality Check, token hygiene, commit discipline) but several steps will not have underlying implementations.
 - Optional but recommended: `feature-dev`, `code-review`, `commit-commands`, `simplify`, `claude-md-management` plugins.
+
+If you want to use the Python/Bash versions of the hooks (Option B manual path), you'll additionally need Python 3.8+ and Bash. The Node versions are the supported default and work everywhere.
 
 ## How to customize
 

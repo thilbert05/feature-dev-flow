@@ -1,6 +1,6 @@
 {
   "name": "feature-dev-flow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Stack-agnostic quality-gate orchestrator for feature development. Auto-invokes a disciplined flow (brainstorm → plan → reality-check → TDD → execute → verify → review → commit) whenever the user initiates a feature, with aggressive token-hygiene rules and cross-session memory.",
   "author": {
     "name": "Tomas Hilbert",

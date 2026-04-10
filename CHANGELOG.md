@@ -5,6 +5,32 @@ All notable changes to feature-dev-flow will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] — 2026-04-10
+
+### Added
+- `hooks/hooks.json` — plugin-level hook registration. Both hooks now
+  auto-install when the user runs `/plugin install feature-dev-flow@...`.
+  No more manual settings.local.json editing.
+- `feature-dev-flow-trigger.mjs` — Node.js port of the multilingual
+  intent detector. Zero dependencies, runs on Node 18+.
+- `sensitive-file-blocker.mjs` — Node.js port of the defensive
+  PreToolUse blocker. Zero dependencies.
+
+### Changed
+- Registered hooks now point at `.mjs` files instead of `.py`/`.sh` because
+  Node is guaranteed to be present (Claude Code is a Node app), whereas
+  Python 3 and Bash are not universally available on Windows.
+- Hook commands use `${CLAUDE_PLUGIN_ROOT}` for absolute-path resolution,
+  matching the convention used by the `vercel` and `superpowers` plugins.
+- README: installation now says "one command, no manual hook registration"
+  for the plugin path.
+
+### Deprecated
+- The original `feature-dev-flow-trigger.py` and `sensitive-file-blocker.sh`
+  remain in the repo as alternative implementations for users who prefer
+  Python/Bash, but are no longer the registered defaults. They will be
+  maintained on a best-effort basis.
+
 ## [0.1.0] — 2026-04-10
 
 ### Added

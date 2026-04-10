@@ -1,0 +1,29 @@
+{
+  "description": "feature-dev-flow hooks: auto-trigger for the quality-gate skill on feature-dev intent, plus a defensive blocker for secret and lock files.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/feature-dev-flow-trigger.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/sensitive-file-blocker.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
